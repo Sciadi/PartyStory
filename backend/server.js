@@ -14,7 +14,12 @@ app.use(cors());
 const io = new Server(httpServer, {
   cors: {
     origin: process.env.NODE_ENV === 'production' 
-      ? ["https://partystory.vercel.app", "https://partystory-*.vercel.app"]
+      ? [
+          "https://partystory.vercel.app",
+          "https://party-story.vercel.app", 
+          /^https:\/\/partystory-[a-z0-9]+-sciadi\.vercel\.app$/,
+          /^https:\/\/party-story-[a-z0-9]+-sciadi\.vercel\.app$/
+        ]
       : ["http://localhost:5174", "http://localhost:5173", /^http:\/\/192\.168\.\d+\.\d+:517[34]$/],
     methods: ["GET", "POST"],
     credentials: true

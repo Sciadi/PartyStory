@@ -24,7 +24,7 @@ git commit -m "Initial commit - PartyStory v1.0"
 
 # Crea repository su GitHub (vai su github.com/new)
 # Poi collega il repository locale:
-git remote add origin https://github.com/TUO_USERNAME/partystory.git
+git remote add origin https://github.com/Sciadi/PartyStory.git
 git branch -M main
 git push -u origin main
 ```
@@ -58,20 +58,16 @@ git push -u origin main
 
 ## 🖥️ Passo 3: Deploy Backend su Render
 
-### Opzione A: Deploy Automatico (Consigliato)
-
 1. Vai su https://render.com
 2. Click "New" → "Web Service"
-3. Connetti il repository GitHub `partystory`
+3. Connetti il repository GitHub `PartyStory`
 4. Configurazione:
    ```
    Name: partystory-backend
    Region: Frankfurt (o quello più vicino)
    Branch: main
    Root Directory: backend
-   Environment: Node
-   Build Command: npm install
-   Start Command: node server.js
+   Dockerfile Path: backend/Dockerfile
    Instance Type: Free
    ```
 5. Variabili d'ambiente:
@@ -80,13 +76,8 @@ git push -u origin main
    PORT = 3000
    ```
 6. Click "Create Web Service"
-7. Copia l'URL del backend (es: `https://partystory-backend.onrender.com`)
-
-### Opzione B: Deploy da Dashboard
-
-1. Su Render, vai in "Blueprint"
-2. Connetti il repository
-3. Render leggerà automaticamente `backend/render.yaml`
+7. Attendi il deploy (3-5 minuti)
+8. Copia l'URL del backend (es: `https://partystory-backend.onrender.com`)
 
 ---
 

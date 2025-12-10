@@ -3,10 +3,10 @@ import { io } from 'socket.io-client'
 
 // Usa l'host corrente per permettere connessioni da mobile
 // In sviluppo: usa l'IP della macchina invece di localhost
-// In produzione: usa la variabile d'ambiente VITE_API_URL o il backend su Render
+// In produzione: usa la variabile d'ambiente VITE_API_URL (impostata da Vercel)
 const SOCKET_URL = import.meta.env.DEV 
   ? `http://${window.location.hostname}:3001`
-  : (import.meta.env.VITE_API_URL || 'https://partystory-backend.onrender.com')
+  : import.meta.env.VITE_API_URL
 
 export function useSocket() {
   const [socket, setSocket] = useState(null)
