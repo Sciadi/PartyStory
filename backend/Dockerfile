@@ -1,18 +1,19 @@
 FROM node:18-alpine
 
+# Lavoriamo in /app
 WORKDIR /app
 
-# Copia package files
-COPY package*.json ./
+# Copia solo i package.json dalla cartella backend (build context può essere la root del repo)
+COPY backend/package*.json ./
 
-# Installa dipendenze
+# Installa dipendenze in modalità production
 RUN npm ci --only=production
 
-# Copia il codice sorgente
-COPY . .
+# Copia solo il contenuto della cartella backend nella root dell'immagine
+COPY backend/ .
 
 # Espone la porta 3000
 EXPOSE 3000
 
-# Comando di avvio
+# Avvia direttamente il server
 CMD ["node", "server.js"]
