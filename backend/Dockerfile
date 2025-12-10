@@ -15,4 +15,4 @@ COPY . .
 EXPOSE 3000
 
 # Comando di avvio
-CMD ["npm", "start"]
+CMD ["node", "server.js"]
