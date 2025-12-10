@@ -1,0 +1,15 @@
+{
+  "name": "partystory",
+  "version": "1.0.0",
+  "description": "PartyStory - Multiplayer Story Game",
+  "scripts": {
+    "test": "node test-game.js",
+    "docker:up": "docker-compose -f docker-compose.dev.yml up -d",
+    "docker:down": "docker-compose -f docker-compose.dev.yml down",
+    "docker:restart": "docker-compose -f docker-compose.dev.yml restart",
+    "docker:logs": "docker-compose -f docker-compose.dev.yml logs -f"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.6.1"
+  }
+}

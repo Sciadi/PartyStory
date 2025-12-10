@@ -1,0 +1,18 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copia package files
+COPY package*.json ./
+
+# Installa tutte le dipendenze (incluse dev)
+RUN npm install
+
+# Copia il codice sorgente
+COPY . .
+
+# Espone la porta 3000
+EXPOSE 3000
+
+# Comando di avvio in modalità development
+CMD ["npm", "run", "dev"]
